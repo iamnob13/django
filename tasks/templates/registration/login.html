@@ -1,0 +1,34 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <h2 class="mb-3" style="color:#4a69bd; font-weight:700;">Login</h2>
+</div>
+
+{% if form.errors %}
+<div class="alert alert-danger" role="alert">
+  Please enter a correct username and password.
+</div>
+{% endif %}
+
+<form method="post" class="mx-auto" style="max-width:360px;">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="id_username" class="form-label">Username</label>
+    {{ form.username }}
+  </div>
+  <div class="mb-3">
+    <label for="id_password" class="form-label">Password</label>
+    {{ form.password }}
+  </div>
+
+  {% if next %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% endif %}
+
+  <button type="submit" class="btn btn-primary w-100" style="font-weight:600;">
+    Login
+  </button>
+</form>
+{% endblock %}
+
