@@ -60,6 +60,22 @@
       letter-spacing: 0.5px;
       box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.06);
     }
+
+    nav form {
+      display: inline;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav button[type="submit"] {
+      background: none;
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
   </style>
 </head>
 
@@ -70,6 +86,18 @@
     <a href="{% url 'task_list' %}">All Tasks</a>
     |
     <a href="{% url 'task_create' %}" style="color:#ffda79;">+ Add Task</a>
+
+    <span style="margin: 0 1.5rem; color: rgba(255,255,255,0.5);">|</span>
+
+    {% if user.is_authenticated %}
+    <span style="color: #ffda79; font-weight: normal;">Welcome, <strong>{{ user.username }}</strong></span>
+    <form action="{% url 'logout' %}" method="post" style="display: inline; margin-left: 1rem;">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}" style="color: #57e389;">Login</a>
+    {% endif %}
   </nav>
 
   <div class="container-custom shadow">
