@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include
-from tasks.views import task_list, task_detail, task_create, delete_task, task_update
+from tasks.views import task_list, task_detail, task_create, delete_task, task_update, mamad_view, gilda_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -13,4 +13,6 @@ urlpatterns = [
     
     # ... بقیه پث‌ها ...
     path('accounts/', include('django.contrib.auth.urls')), # این خط جادو می‌کند!
+    path('mamad/', mamad_view, name='mamad'),
+    path('gilda/', gilda_view, name='gilda'),
 ]

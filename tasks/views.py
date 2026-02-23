@@ -48,3 +48,9 @@ def task_update(request, pk):
   else:
     form = TaskForm(instance=task)
   return render(request, 'tasks/task_form.html', {'form': form, 'task': task})
+
+def mamad_view(request):
+  return render(request, 'tasks/mamad.html')
+
+def gilda_view(request):
+  return render(request, 'tasks/gilda.html')

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>I LOVE YOU GILDA</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #ff9a9e, #fecfef, #fdfbfb);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.18) 0, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.14) 0, transparent 45%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+    }
+
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff4b8b;
+      transform: rotate(-45deg);
+      opacity: 0.85;
+      animation: float 9s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff4b8b;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 9px;
+      top: 0;
+    }
+
+    .heart.h1 {
+      left: 15%;
+      animation-duration: 11s;
+      animation-delay: -2s;
+    }
+
+    .heart.h2 {
+      left: 30%;
+      animation-duration: 13s;
+      animation-delay: -4s;
+    }
+
+    .heart.h3 {
+      left: 45%;
+      animation-duration: 10s;
+      animation-delay: -6s;
+    }
+
+    .heart.h4 {
+      left: 60%;
+      animation-duration: 12s;
+      animation-delay: -3s;
+    }
+
+    .heart.h5 {
+      left: 75%;
+      animation-duration: 14s;
+      animation-delay: -5s;
+    }
+
+    .heart.h6 {
+      left: 20%;
+      animation-duration: 16s;
+      animation-delay: -7s;
+    }
+
+    .heart.h7 {
+      left: 55%;
+      animation-duration: 18s;
+      animation-delay: -9s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(110vh) rotate(-45deg) scale(0.7);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: translateY(-10vh) rotate(-45deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .glow-orbit {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+      filter: blur(4px);
+      opacity: 0.95;
+      animation: orbitPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbitPulse {
+      0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: scale(1.06) translateY(-8px);
+        opacity: 1;
+      }
+    }
+
+    .content {
+      position: relative;
+      text-align: center;
+      padding: 1.6rem 3rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 22px 60px rgba(255, 75, 139, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .title {
+      font-size: 3.4rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: #ff2f7b;
+      margin: 0;
+      text-shadow: 0 4px 18px rgba(255, 47, 123, 0.6);
+      text-transform: uppercase;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="heart h1"></div>
+  <div class="heart h2"></div>
+  <div class="heart h3"></div>
+  <div class="heart h4"></div>
+  <div class="heart h5"></div>
+  <div class="heart h6"></div>
+  <div class="heart h7"></div>
+
+  <div class="glow-orbit"></div>
+  <div class="content">
+    <h1 class="title">I LOVE YOU GILDA</h1>
+  </div>
+</body>
+
+</html>
