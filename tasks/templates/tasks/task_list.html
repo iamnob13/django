@@ -1,0 +1,57 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <h2 class="mb-3" style="color:#4a69bd; font-weight:700;">
+    <svg width="32" height="32" fill="#4a69bd" viewBox="0 0 16 16" style="vertical-align:middle; margin-right:8px;">
+      <path d="M2 2h12v2H2V2zm2 4h8v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6zm3 2v4h2V8H7z" />
+    </svg>
+    My Todo List
+  </h2>
+</div>
+
+<ul class="list-group shadow-sm mb-4" style="max-width:520px; margin:0 auto; border-radius: 1em;">
+  {% for task in tasks %}
+  <li class="list-group-item d-flex justify-content-between align-items-center"
+    style="font-size:1.17rem; border: none; border-bottom: 1px solid #e7eefd;">
+    <div>
+      <a href="{% url 'task-detail' task.id %}"
+        style="color:#30457b; font-weight:600; text-decoration:none; transition:color 0.2s;">
+        {{ task.title }}
+      </a>
+    </div>
+    <div>
+      <a href="{% url 'task_update' task.id %}" class="btn btn-sm btn-outline-primary me-2" style="font-weight:500;">
+        <svg width="16" height="16" fill="#4a69bd" viewBox="0 0 16 16" style="vertical-align:-3px; margin-right:2px;">
+          <path
+            d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 3L3 11.207V13h1.793L13 4.793 11.207 3zm1.586-1.586L13.5 2.121l-1.5 1.5-1.293-1.293 1.586-1.586z" />
+        </svg>
+        Edit
+      </a>
+      <a href="{% url 'delete_task' task.id %}" class="btn btn-sm btn-outline-danger" style="font-weight:500;">
+        <svg width="16" height="16" fill="#e74c3c" viewBox="0 0 16 16" style="vertical-align:-3px; margin-right:2px;">
+          <path
+            d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5.5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+          <path fill-rule="evenodd"
+            d="M14.5 3a1 1 0 0 1-1 1h-1V2.5A1.5 1.5 0 0 0 11 1h-1.5v-.5a.5.5 0 0 0-1 0V1H7a1.5 1.5 0 0 0-1.5 1.5V4h-1a1 1 0 0 1-1-1V3h9v.5zm-8-1a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5V4h-6V2z" />
+        </svg>
+        Delete
+      </a>
+    </div>
+  </li>
+  {% empty %}
+  <li class="list-group-item text-center py-4" style="color:#7d8593; font-style:italic; border:none;">
+    No tasks found.
+  </li>
+  {% endfor %}
+</ul>
+
+<div class="text-center mt-4">
+  <a href="{% url 'task_create' %}" class="btn btn-primary btn-lg shadow-sm" style="font-weight:600; min-width:160px;">
+    <svg width="20" height="20" fill="#fff" viewBox="0 0 16 16" style="vertical-align:-3px; margin-right:7px;">
+      <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+    </svg>
+    Add New Task
+  </a>
+</div>
+{% endblock %}

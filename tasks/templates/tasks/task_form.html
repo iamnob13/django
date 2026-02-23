@@ -1,0 +1,35 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <h2 class="mb-3" style="color:#4a69bd; font-weight:700;">
+    <svg width="32" height="32" fill="#4a69bd" viewBox="0 0 16 16" style="vertical-align:middle; margin-right:8px;">
+      <path d="M2 2h12v2H2V2zm2 4h8v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6zm3 2v4h2V8H7z" />
+    </svg>
+    {% if task %}Edit Task{% else %}Create a New Task{% endif %}
+  </h2>
+</div>
+<form method="post" class="p-4 rounded shadow-sm"
+  style="background: #f3f7fc; max-width:480px; margin: 0 auto; border-radius:1em;">
+  {% csrf_token %}
+  <div class="mb-3">
+    {{ form.as_p }}
+  </div>
+  <button type="submit" class="btn btn-primary btn-lg mt-2 shadow-sm" style="font-weight:600; min-width:150px;">
+    <svg width="20" height="20" fill="#fff" viewBox="0 0 16 16" style="vertical-align:-3px; margin-right:4px;">
+      <path d="M13 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h10zm-1 2H4v8h8V4z" />
+    </svg>
+    {% if task %}Update Task{% else %}Save Task{% endif %}
+  </button>
+</form>
+
+<div class="text-center mt-4">
+  <a href="{% url 'task_list' %}" class="btn btn-outline-secondary btn-lg px-4 shadow-sm" style="font-weight:bold;">
+    <svg width="18" height="18" fill="#4a69bd" viewBox="0 0 16 16" style="vertical-align:-3px; margin-right:4px;">
+      <path fill-rule="evenodd"
+        d="M15 8a.5.5 0 0 1-.5.5H3.707l4.147 4.146a.5.5 0 0 1-.708.708l-5-5a.5.5 0 0 1 0-.708l5-5a.5.5 0 1 1 .708.708L3.707 7.5H14.5a.5.5 0 0 1 .5.5z" />
+    </svg>
+    Back to List
+  </a>
+</div>
+{% endblock %}

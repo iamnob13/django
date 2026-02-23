@@ -1,0 +1,32 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <h2 class="mb-3" style="color:#4a69bd; font-weight:700;">
+    <svg width="32" height="32" fill="#4a69bd" viewBox="0 0 16 16" style="vertical-align:middle; margin-right:8px;">
+      <path d="M2 2h12v2H2V2zm2 4h8v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6zm3 2v4h2V8H7z" />
+    </svg>
+    Task Detail
+  </h2>
+</div>
+
+
+<div class="card shadow-sm mb-3" style="border-radius:1rem;">
+  <div class="card-body px-5 py-4">
+    <h4 class="card-title mb-3" style="color:#222;">
+      <span style="color:#4a69bd; font-weight:600;">Title:</span>
+      <span style="font-style: italic;">{{ task.title }}</span>
+    </h4>
+    <hr class="mb-3">
+    <p class="card-text lh-lg mb-0" style="font-size:1.18rem;">
+      <span style="color:#4a69bd; font-weight:500;">Description:</span>
+      <span style="color:#555;">{{ task.description }}</span>
+    </p>
+  </div>
+</div>
+
+<div class="d-flex gap-2 justify-content-center flex-wrap mt-3">
+  <a href="{% url 'task_update' task.id %}" class="btn btn-primary shadow-sm" style="font-weight:600;">Edit</a>
+  <a href="{% url 'task_list' %}" class="btn btn-outline-secondary shadow-sm" style="font-weight:600;">Back to List</a>
+</div>
+{% endblock %}

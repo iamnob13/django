@@ -1,0 +1,56 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <h2 class="mb-3" style="color:#e74c3c; font-weight:700;">
+    <span style="vertical-align:middle; margin-right:8px;">
+      <svg width="32" height="32" fill="#e74c3c" viewBox="0 0 16 16" style="vertical-align:middle;">
+        <path
+          d="M8.982 1.566a1.5 1.5 0 0 0-1.964 0l-6.857 6.063c-.646.571-.917 1.5-.723 2.357.222.96.959 1.666 1.824 1.666h1.7v2.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2.5h1.7c.865 0 1.602-.706 1.824-1.666.194-.858-.077-1.786-.723-2.357l-6.857-6.063zm-.66 1.117a.5.5 0 0 1 .655 0l6.858 6.063c.374.332.532.874.42 1.323-.134.654-.637 1.104-1.285 1.104H12.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 0-.5-.5H1.03c-.648 0-1.151-.45-1.285-1.104a1.42 1.42 0 0 1 .42-1.323l6.858-6.063z" />
+      </svg>
+    </span>
+    Are you sure you want to delete <span style="font-style:italic;">"{{ task.title }}"</span>?
+  </h2>
+  <form method="post" class="d-inline-block mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger btn-lg me-2 px-4 shadow-sm" style="font-weight:bold;">
+      <svg width="20" height="20" fill="currentColor" class="bi bi-trash me-2" viewBox="0 0 16 16"
+        style="vertical-align:-3px;">
+        <path
+          d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5.5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+        <path fill-rule="evenodd"
+          d="M14.5 3a1 1 0 0 1-1 1h-1V2.5A1.5 1.5 0 0 0 11 1h-1.5v-.5a.5.5 0 0 0-1 0V1H7a1.5 1.5 0 0 0-1.5 1.5V4h-1a1 1 0 0 1-1-1V3h9v.5zm-8-1a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5V4h-6V2z" />
+      </svg>
+      Yes, Delete
+    </button>
+    <a href="{% url 'task_list' %}" class="btn btn-outline-secondary btn-lg px-4 shadow-sm" style="font-weight:bold;">
+      Cancel
+    </a>
+  </form>
+</div>
+
+<hr class="my-4">
+
+<div>
+  <h3 class="mb-3" style="color:#4a69bd; font-weight:600;">Other Tasks</h3>
+  <ul class="list-group">
+    {% for other_task in tasks %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>
+        <a href="{% url 'task-detail' other_task.id %}" style="font-weight:500;">{{ other_task.title }}</a>
+      </span>
+      <a href="{% url 'delete_task' other_task.id %}" class="btn btn-sm btn-outline-danger">
+        <svg width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16"
+          style="vertical-align:-3px;">
+          <path
+            d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5.5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+          <path fill-rule="evenodd"
+            d="M14.5 3a1 1 0 0 1-1 1h-1V2.5A1.5 1.5 0 0 0 11 1h-1.5v-.5a.5.5 0 0 0-1 0V1H7a1.5 1.5 0 0 0-1.5 1.5V4h-1a1 1 0 0 1-1-1V3h9v.5zm-8-1a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5V4h-6V2z" />
+        </svg>
+        Delete
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
