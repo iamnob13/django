@@ -2,15 +2,15 @@
 
 {% block content %}
 <div class="text-center mb-4">
-  <h2 class="mb-3" style="color:#4a69bd; font-weight:700;">
-    <svg width="32" height="32" fill="#4a69bd" viewBox="0 0 16 16" style="vertical-align:middle; margin-right:8px;">
+  <h2 class="mb-3" style="color:#e5e7eb; font-weight:700;">
+    <svg width="32" height="32" fill="#f97316" viewBox="0 0 16 16" style="vertical-align:middle; margin-right:8px;">
       <path d="M2 2h12v2H2V2zm2 4h8v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6zm3 2v4h2V8H7z" />
     </svg>
     {% if task %}Edit Task{% else %}Create a New Task{% endif %}
   </h2>
 </div>
 <form method="post" class="p-4 rounded shadow-sm"
-  style="background: #f3f7fc; max-width:480px; margin: 0 auto; border-radius:1em;">
+  style="background: rgba(15,23,42,0.9); max-width:480px; margin: 0 auto; border-radius:1em;">
   {% csrf_token %}
   <div class="mb-3">
     {{ form.as_p }}

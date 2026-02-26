@@ -12,7 +12,7 @@
   <style>
     body {
       font-family: 'Roboto', sans-serif;
-      background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+      background: radial-gradient(circle at top left, #020617 0%, #020617 25%, #020617 40%, #020617 100%);
       min-height: 100vh;
       margin: 0;
       display: flex;
@@ -20,10 +20,11 @@
     }
 
     nav {
-      background: #4a69bd;
+      background: #020617;
       padding: 1rem 0;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
     }
 
     nav a {
@@ -36,7 +37,7 @@
     }
 
     nav a:hover {
-      color: #ffda79;
+      color: #f97316;
       text-decoration: underline;
     }
 
@@ -44,21 +45,72 @@
       flex: 1;
       margin: 3rem auto 1.5rem auto;
       padding: 2rem 2.5rem;
-      background: #fff;
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
       border-radius: 1.1rem;
-      box-shadow: 0 6px 24px 0 rgba(74, 105, 189, 0.12);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.85);
       max-width: 670px;
+    }
+
+    .container-custom h1,
+    .container-custom h2,
+    .container-custom h3,
+    .container-custom h4 {
+      color: #e5e7eb;
+    }
+
+    .list-group-item {
+      background-color: #020617;
+      color: #e5e7eb;
+      border-color: #111827;
+    }
+
+    .form-control,
+    textarea.form-control {
+      background-color: #020617;
+      border-color: #1f2937;
+      color: #e5e7eb;
+    }
+
+    .form-control:focus,
+    textarea.form-control:focus {
+      background-color: #020617;
+      border-color: #f97316;
+      color: #e5e7eb;
+      box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.25);
+    }
+
+    /* Generic form fields for dark theme (covers Django default inputs) */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    textarea,
+    select {
+      background-color: #020617;
+      border: 1px solid #1f2937;
+      color: #e5e7eb;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder,
+    input[type="email"]::placeholder,
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    label {
+      color: #e5e7eb;
     }
 
     footer {
       margin-top: auto;
-      background: #4a69bd;
+      background: #020617;
       color: #fff;
       text-align: center;
       padding: 1rem 0;
       font-size: 1.05rem;
       letter-spacing: 0.5px;
-      box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 -1px 16px rgba(15, 23, 42, 0.8);
     }
 
     nav form {
