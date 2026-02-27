@@ -11,8 +11,7 @@ urlpatterns = [
     path('tasks/<int:id>/delete/', delete_task, name='delete_task'),
     path('tasks/<int:pk>/edit/', task_update, name='task_update'),
     
-    # ... بقیه پث‌ها ...
-    path('accounts/', include('django.contrib.auth.urls')), # این خط جادو می‌کند!
+    path('accounts/', include('django.contrib.auth.urls')),
     path('mamad/', mamad_view, name='mamad'),
     path('gilda/', gilda_view, name='gilda'),
 ]
